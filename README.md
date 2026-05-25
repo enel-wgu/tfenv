@@ -37,7 +37,11 @@
 - Linux
   - 64bit
   - Arm
-- Windows (64bit) - tested in git-bash. Ensure `core.symlinks` is enabled (`git config --global core.symlinks true`)
+- Windows
+  - 64bit
+  - Native `cmd.exe` and PowerShell entrypoints are provided via `tfenv.cmd` and `terraform.cmd`
+  - Uses Git Bash directly, so no WSL or other Linux runtime is required
+  - Ensure `core.symlinks` is enabled (`git config --global core.symlinks true`)
 
 ## Installation
 
@@ -107,6 +111,18 @@ mkdir -p ~/.local/bin/
 . ~/.profile
 ln -s ~/.tfenv/bin/* ~/.local/bin
 which tfenv
+```
+
+### Windows native shell support
+
+When `tfenv/bin` is on your `PATH`, both `tfenv` and `terraform` are available directly from `cmd.exe` and PowerShell.
+
+The Windows entrypoints invoke Git Bash directly, so they do not require WSL or other Linux runtimes.
+
+If Git for Windows is not on your default `PATH`, set `TFENV_BASH` to the full path of `bash.exe` before invoking `tfenv`:
+
+```powershell
+$env:TFENV_BASH = 'C:\Program Files\Git\bin\bash.exe'
 ```
 
 ## Usage
